@@ -1,0 +1,19 @@
+# Kernel module build artifacts
+*.o
+*.ko
+*.mod
+*.mod.c
+*.mod.o
+*.symvers
+*.order
+*.cmd
+.*.cmd
+.tmp_versions/
+.cache.mk
+
+# Compiled user-space test binaries
+tests/test_functional
+tests/test_stress
+
+# Assignment PDF (kept locally only)
+LDD_CuoiKy_2026S1_project.pdf
