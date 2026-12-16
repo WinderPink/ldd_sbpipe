@@ -16,8 +16,8 @@ FAULT_LOG="$LOG_DIR/fault_injection.log"
 exec > >(tee "$FAULT_LOG") 2>&1
 
 echo "=== Fault Injection Test (sbpipe_buggy without mutex lock) ==="
-make -C "$FAULT_DIR" || exit 1
-make -C "$TEST_DIR" || exit 1
+make -C "$FAULT_DIR" CC=x86_64-linux-gnu-gcc || exit 1
+make -C "$TEST_DIR" CC=x86_64-linux-gnu-gcc || exit 1
 
 if lsmod | grep -q '^sbpipe\b'; then
     rmmod sbpipe || exit 1

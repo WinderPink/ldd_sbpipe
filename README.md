@@ -20,8 +20,8 @@ Bài tập lớn cuối học phần **Lập trình điều khiển thiết bị
 
 1. Biên dịch driver và bộ test:
    ```bash
-   make -C driver
-   make -C tests
+   make -C driver CC=x86_64-linux-gnu-gcc
+   make -C tests CC=x86_64-linux-gnu-gcc
    ```
 
 2. Chạy toàn bộ bộ kiểm thử (bao gồm stress test 65 giây với 4 luồng ghi + 4 luồng đọc và kiểm tra `dmesg`):

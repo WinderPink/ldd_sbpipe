@@ -1,0 +1,72 @@
+=== sbpipe Full Verification Suite ===
+Date      : 2026-12-16T11:53:06+07:00
+Kernel    : 7.0.0-44-generic
+CPUs      : 4
+Stress    : 65s
+
+[1/6] Building driver and test binaries...
+make: Entering directory '/home/phong/Ldd_Project/driver'
+make -C /lib/modules/7.0.0-44-generic/build M=/home/phong/Ldd_Project/driver modules
+make[1]: Entering directory '/usr/src/linux-headers-7.0.0-44-generic'
+make[2]: Entering directory '/home/phong/Ldd_Project/driver'
+  CC [M]  sbpipe.o
+  MODPOST Module.symvers
+  CC [M]  sbpipe.mod.o
+  CC [M]  .module-common.o
+  LD [M]  sbpipe.ko
+  BTF [M] sbpipe.ko
+Skipping BTF generation for sbpipe.ko due to unavailability of vmlinux
+make[2]: Leaving directory '/home/phong/Ldd_Project/driver'
+make[1]: Leaving directory '/usr/src/linux-headers-7.0.0-44-generic'
+make: Leaving directory '/home/phong/Ldd_Project/driver'
+make: Entering directory '/home/phong/Ldd_Project/tests'
+x86_64-linux-gnu-gcc -Wall -Wextra -Werror -O2 -pthread -o test_functional test_functional.c
+x86_64-linux-gnu-gcc -Wall -Wextra -Werror -O2 -pthread -o test_stress test_stress.c
+make: Leaving directory '/home/phong/Ldd_Project/tests'
+[2/6] Loading sbpipe.ko...
+crw------- 1 root root 239, 0 Dec 16 11:53 /dev/sbpipe0
+crw------- 1 root root 239, 1 Dec 16 11:53 /dev/sbpipe1
+[3/6] Running functional test suite (TC01-TC11)...
+Running TC01: Device nodes & stream_open (lseek ESPIPE)...
+  [PASS] TC01
+Running TC02: Device state isolation...
+  [PASS] TC02
+Running TC03: FIFO ordering & ring buffer wrap-around...
+  [PASS] TC03
+Running TC04: Blocking read() wakeup on data...
+  [PASS] TC04
+Running TC05: read() EOF (returns 0 when no writers)...
+  [PASS] TC05
+Running TC06: Partial write & blocking write when full...
+  [PASS] TC06
+Running TC07: Atomic write <= 64 bytes (no partial/interleave)...
+  [PASS] TC07
+Running TC08: O_NONBLOCK -> -EAGAIN...
+  [PASS] TC08
+Running TC09: Signal interrupts sleeping read/write (-ERESTARTSYS -> EINTR)...
+  [PASS] TC09
+Running TC10: Invalid user pointer (-EFAULT, buffer unchanged)...
+  [PASS] TC10
+Running TC11: poll() readability & writability...
+  [PASS] TC11
+
+Functional test summary: 0 failures
+[4/6] Running multi-threaded stress test (TC13)...
+Running TC13: Stress test (4 writers, 4 readers, 65s)...
+  Sent packets   : 115966580 (7421861120 bytes)
+  Read packets   : 115966580 (7421861120 bytes)
+  Corrupt/mixed  : 0
+  Duplicates     : 0
+  Missing/wrong  : 0
+  [PASS] TC13
+[5/6] Running TC12: rmmod refusal while open & clean unload...
+  [OK] rmmod refused while /dev/sbpipe0 is open
+  [PASS] TC12
+[6/6] Checking dmesg for Oops, BUG, or WARNING...
+[  395.531216] sbpipe: loaded 2 devices at 239:0 (capacity=4096, trace=0)
+[  461.613759] sbpipe: unloaded
+
+=== ALL TESTS PASSED (EXIT 0) ===
+Logs saved:
+  /home/phong/Ldd_Project/logs/test_run_20261216_115306.log
+  /home/phong/Ldd_Project/logs/dmesg_20261216_115306.log

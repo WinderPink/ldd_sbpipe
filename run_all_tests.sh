@@ -32,8 +32,8 @@ echo ""
 
 # 1. Build driver and tests
 echo "[1/6] Building driver and test binaries..."
-make -C "$DRIVER_DIR" || exit 1
-make -C "$TEST_DIR" || exit 1
+make -C "$DRIVER_DIR" CC=x86_64-linux-gnu-gcc || exit 1
+make -C "$TEST_DIR" CC=x86_64-linux-gnu-gcc || exit 1
 
 # Ensure clean module state
 if lsmod | grep -q '^sbpipe\b'; then
