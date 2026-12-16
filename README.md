@@ -13,7 +13,7 @@ Bài tập lớn cuối học phần **Lập trình điều khiển thiết bị
 
 ## Yêu cầu môi trường
 
-- Ubuntu x86-64, kernel `7.0.0-43-generic` (hoặc tương đương), >= 2 CPUs (`4` CPUs).
+- Ubuntu x86-64, kernel `7.0.0-44-generic` (hoặc tương đương), >= 2 CPUs (`4` CPUs).
 - Đã cài `build-essential` và `linux-headers-$(uname -r)`.
 
 ## Hướng dẫn biên dịch & chạy kiểm thử
